@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Vergüenza: Anatomía de una Emoción</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        cosmic: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                            950: '#022c22',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-cosmic-500/30 selection:text-cosmic-200 relative overflow-x-hidden">
+
+    <!-- Fondo Estelar / Espacial -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <!-- Nebulosas verdes -->
+        <div class="absolute -top-40 -left-40 w-[500px] h-[500px] rounded-full bg-cosmic-600/15 blur-[120px]"></div>
+        <div class="absolute top-1/3 -right-40 w-[600px] h-[600px] rounded-full bg-emerald-500/10 blur-[140px]"></div>
+        <div class="absolute -bottom-40 left-1/4 w-[500px] h-[500px] rounded-full bg-teal-600/15 blur-[130px]"></div>
+        <!-- Campo de estrellas sutil -->
+        <div class="absolute inset-0 opacity-40" style="background-image: radial-gradient(1px 1px at 20px 30px, #a7f3d0, rgba(0,0,0,0)), radial-gradient(1.5px 1.5px at 90px 80px, #ffffff, rgba(0,0,0,0)), radial-gradient(1px 1px at 160px 120px, #6ee7b7, rgba(0,0,0,0)), radial-gradient(1.5px 1.5px at 230px 40px, #ffffff, rgba(0,0,0,0)), radial-gradient(1px 1px at 310px 190px, #34d399, rgba(0,0,0,0)); background-size: 350px 250px;"></div>
+    </div>
+
+    <!-- Navegación Fija -->
+    <nav class="sticky top-0 z-50 bg-slate-950/75 backdrop-blur-xl border-b border-cosmic-500/20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-cosmic-400 to-emerald-600 text-slate-950 flex items-center justify-center shadow-[0_0_15px_rgba(16,185,129,0.4)]">
+                        <i data-lucide="orbit" class="w-5 h-5"></i>
+                    </div>
+                    <span class="font-bold text-white tracking-tight text-lg">Psico<span class="text-cosmic-400">Cosmos</span></span>
+                </div>
+                <div class="hidden md:flex space-x-6 text-sm font-medium text-slate-400">
+                    <a href="#que-es" class="hover:text-cosmic-400 transition-colors">¿Qué es?</a>
+                    <a href="#origen" class="hover:text-cosmic-400 transition-colors">Origen y Base</a>
+                    <a href="#manifestaciones" class="hover:text-cosmic-400 transition-colors">Manifestaciones</a>
+                    <a href="#funcion-gestion" class="hover:text-cosmic-400 transition-colors">Función y Gestión</a>
+                    <a href="#quiz" class="text-cosmic-400 font-semibold hover:text-cosmic-300 transition-colors">Quiz Final</a>
+                </div>
+                <!-- Botón móvil -->
+                <a href="#quiz" class="md:hidden bg-cosmic-500/20 border border-cosmic-500/30 text-cosmic-300 px-3 py-1.5 rounded-lg text-sm font-semibold hover:bg-cosmic-500/30 transition-colors">
+                    Ir al Quiz
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative z-10 overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-flex items-center gap-1.5 py-1.5 px-4 rounded-full text-xs font-semibold tracking-wide uppercase bg-cosmic-500/15 border border-cosmic-500/30 text-cosmic-300 mb-6 shadow-[0_0_20px_rgba(16,185,129,0.2)]">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-cosmic-400"></i> Exploración Emocional
+            </span>
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight mb-6 leading-tight">
+                Comprendiendo la <span class="text-transparent bg-clip-text bg-gradient-to-r from-cosmic-300 via-emerald-400 to-teal-300 drop-shadow-[0_0_25px_rgba(52,211,153,0.3)]">Vergüenza</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-300/90 max-w-2xl mx-auto leading-relaxed mb-10">
+                Un viaje hacia nuestro universo interior para descifrar esa sensación de querer desaparecer, su raíz evolutiva y cómo transformarla en autoconocimiento.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#que-es" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cosmic-500 to-emerald-600 text-slate-950 font-bold hover:from-cosmic-400 hover:to-emerald-500 transition-all shadow-[0_0_25px_rgba(16,185,129,0.4)]">
+                    Iniciar exploración
+                    <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                </a>
+                <a href="#quiz" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900/80 backdrop-blur-md text-cosmic-200 border border-cosmic-500/30 font-medium hover:bg-slate-800/80 hover:border-cosmic-400/50 transition-all">
+                    Poner a prueba lo aprendido
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20 pb-24">
+
+        <!-- Sección 1: ¿Qué es? y Emoción Básica -->
+        <section id="que-es" class="scroll-mt-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- ¿Qué es? -->
+                <div class="lg:col-span-7 bg-slate-900/60 backdrop-blur-xl p-8 rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.4)] border border-cosmic-500/20 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-cosmic-500/15 border border-cosmic-500/30 text-cosmic-400 flex items-center justify-center mb-6 shadow-[0_0_15px_rgba(16,185,129,0.2)]">
+                            <i data-lucide="eye-off" class="w-6 h-6"></i>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">¿Qué es la vergüenza?</h2>
+                        <p class="text-slate-300 leading-relaxed mb-4">
+                            La vergüenza es una <strong class="text-cosmic-300">emoción secundaria y autoconsciente</strong> profundamente dolorosa que surge cuando percibimos que hemos fallado ante las expectativas sociales o personales. A diferencia de la culpa (que dice <em class="text-slate-200">"hice algo malo"</em>), la vergüenza ataca directamente a nuestra identidad (<em class="text-cosmic-200">"soy malo o defectuoso"</em>).
+                        </p>
+                        <p class="text-slate-300 leading-relaxed">
+                            Nos hace sentir expuestos, vulnerables e indignos de pertenecer al grupo, generando un intenso deseo de escondernos o pasar desapercibidos.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-6 border-t border-slate-800/80 flex items-center gap-3 text-sm text-slate-400">
+                        <i data-lucide="info" class="w-4 h-4 text-cosmic-400 shrink-0"></i>
+                        <span>Requiere tener conciencia de uno mismo y de la mirada de los demás.</span>
+                    </div>
+                </div>
+
+                <!-- Emoción básica de la que proviene -->
+                <div class="lg:col-span-5 bg-gradient-to-br from-cosmic-950 via-slate-900 to-emerald-950/80 text-white p-8 rounded-3xl shadow-[0_8px_32px_rgba(6,78,59,0.3)] border border-cosmic-400/30 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -right-12 -top-12 w-40 h-40 bg-cosmic-500/20 rounded-full blur-2xl"></div>
+                    <div class="relative z-10">
+                        <span class="inline-block px-3 py-1 rounded-full bg-cosmic-500/20 border border-cosmic-400/30 text-cosmic-300 text-xs font-semibold uppercase tracking-wider mb-4">
+                            Núcleo Emocional
+                        </span>
+                        <h3 class="text-2xl font-bold mb-3 flex items-center gap-2 text-white">
+                            Proviene del Miedo
+                            <i data-lucide="shield-alert" class="w-6 h-6 text-cosmic-400"></i>
+                        </h3>
+                        <p class="text-slate-300 leading-relaxed mb-6">
+                            Dentro del mapa emocional, la vergüenza es una ramificación compleja de una emoción primaria: <strong class="text-cosmic-300">el Miedo</strong> (a veces combinada con matices de tristeza).
+                        </p>
+                        <div class="bg-slate-950/60 backdrop-blur-md p-4 rounded-2xl border border-cosmic-500/25">
+                            <p class="text-sm text-slate-200">
+                                <strong class="text-cosmic-400">¿Miedo a qué?</strong> Es el miedo visceral al <em>rechazo</em>, al ridículo, a la humillación pública y, en última instancia, a perder el vínculo afectivo y ser expulsado de la tribu.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 2: Origen -->
+        <section id="origen" class="scroll-mt-24">
+            <div class="bg-slate-900/60 backdrop-blur-xl p-8 sm:p-10 rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.4)] border border-cosmic-500/20">
+                <div class="max-w-3xl mb-8">
+                    <span class="text-cosmic-400 font-semibold text-sm uppercase tracking-wider">¿De dónde nace?</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1 mb-3">El Origen de la Vergüenza</h2>
+                    <p class="text-slate-300">Esta emoción no aparece al nacer; se construye a través de nuestra evolución biológica y nuestro desarrollo social.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Origen 1 -->
+                    <div class="p-6 rounded-2xl bg-slate-950/60 border border-cosmic-500/20 hover:border-cosmic-400/40 transition-colors">
+                        <div class="w-10 h-10 rounded-xl bg-cosmic-500/15 border border-cosmic-500/30 text-cosmic-400 flex items-center justify-center mb-4">
+                            <i data-lucide="users" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-lg mb-2">1. Origen Evolutivo</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Para nuestros ancestros, ser expulsado de la tribu significaba la muerte. La vergüenza evolucionó como un radar interno para detectar si estábamos rompiendo las normas del grupo y corregir nuestra conducta para sobrevivir.
+                        </p>
+                    </div>
+
+                    <!-- Origen 2 -->
+                    <div class="p-6 rounded-2xl bg-slate-950/60 border border-cosmic-500/20 hover:border-cosmic-400/40 transition-colors">
+                        <div class="w-10 h-10 rounded-xl bg-teal-500/15 border border-teal-500/30 text-teal-400 flex items-center justify-center mb-4">
+                            <i data-lucide="baby" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-lg mb-2">2. Desarrollo Infantil</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Surge alrededor de los <strong class="text-cosmic-300">18 a 24 meses de edad</strong>, cuando el niño desarrolla la autoconciencia (se reconoce en el espejo) y empieza a comprender que los adultos evalúan su comportamiento como "bueno" o "malo".
+                        </p>
+                    </div>
+
+                    <!-- Origen 3 -->
+                    <div class="p-6 rounded-2xl bg-slate-950/60 border border-cosmic-500/20 hover:border-cosmic-400/40 transition-colors">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mb-4">
+                            <i data-lucide="globe" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-lg mb-2">3. Cultura y Crianza</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Se moldea mediante los mensajes recibidos en la familia, la escuela y la sociedad. Críticas constantes, comparaciones o estándares irreales alimentan una vergüenza crónica.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 3: Manifestaciones -->
+        <section id="manifestaciones" class="scroll-mt-24">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-cosmic-400 font-semibold text-sm uppercase tracking-wider">Señales en el cuerpo y la mente</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">¿Cómo se manifiesta?</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Físicas -->
+                <div class="bg-slate-900/60 backdrop-blur-xl p-7 rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.4)] border border-cosmic-500/20 hover:border-cosmic-400/50 transition-all">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-cosmic-500/15 border border-cosmic-500/30 text-cosmic-400 flex items-center justify-center">
+                            <i data-lucide="activity" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-xl text-white">Físicas</h3>
+                    </div>
+                    <ul class="space-y-3 text-slate-300 text-sm">
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cosmic-400 mt-2 shrink-0 shadow-[0_0_8px_#34d399]"></span>
+                            <span><strong class="text-white">Rubor facial:</strong> Vasodilatación repentina que enrojece mejillas, cuello y orejas.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cosmic-400 mt-2 shrink-0 shadow-[0_0_8px_#34d399]"></span>
+                            <span><strong class="text-white">Sensación de calor:</strong> Sofoco súbito o sudoración fría en las manos.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cosmic-400 mt-2 shrink-0 shadow-[0_0_8px_#34d399]"></span>
+                            <span><strong class="text-white">Tensión y bloqueo:</strong> Nudo en el estómago, taquicardia y dificultad para articular palabras (tartamudeo).</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Conductuales -->
+                <div class="bg-slate-900/60 backdrop-blur-xl p-7 rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.4)] border border-cosmic-500/20 hover:border-cosmic-400/50 transition-all">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-teal-500/15 border border-teal-500/30 text-teal-400 flex items-center justify-center">
+                            <i data-lucide="user-minus" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-xl text-white">Conductuales</h3>
+                    </div>
+                    <ul class="space-y-3 text-slate-300 text-sm">
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-teal-400 mt-2 shrink-0 shadow-[0_0_8px_#2dd4bf]"></span>
+                            <span><strong class="text-white">Evitación visual:</strong> Bajar la mirada o desviar los ojos para evitar el contacto visual.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-teal-400 mt-2 shrink-0 shadow-[0_0_8px_#2dd4bf]"></span>
+                            <span><strong class="text-white">Postura encogida:</strong> Hombros caídos, cabeza gacha, cruzar los brazos o taparse el rostro.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-teal-400 mt-2 shrink-0 shadow-[0_0_8px_#2dd4bf]"></span>
+                            <span><strong class="text-white">Huida o silencio:</strong> Abandonar el lugar, quedarse callado o usar el humor defensivo.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Cognitivas -->
+                <div class="bg-slate-900/60 backdrop-blur-xl p-7 rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.4)] border border-cosmic-500/20 hover:border-cosmic-400/50 transition-all">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-lime-500/15 border border-lime-500/30 text-lime-400 flex items-center justify-center">
+                            <i data-lucide="brain" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-xl text-white">Cognitivas</h3>
+                    </div>
+                    <ul class="space-y-3 text-slate-300 text-sm">
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-lime-400 mt-2 shrink-0 shadow-[0_0_8px_#a3e635]"></span>
+                            <span><strong class="text-white">Autocrítica severa:</strong> Pensamientos de inferioridad, torpeza o ineptitud.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-lime-400 mt-2 shrink-0 shadow-[0_0_8px_#a3e635]"></span>
+                            <span><strong class="text-white">Efecto foco:</strong> Creer que todo el mundo está observando y juzgando nuestro error.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-lime-400 mt-2 shrink-0 shadow-[0_0_8px_#a3e635]"></span>
+                            <span><strong class="text-white">Mente en blanco:</strong> Bloqueo temporal de la memoria y dificultad para pensar con claridad.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 4: Función y Gestión -->
+        <section id="funcion-gestion" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Función -->
+            <div class="bg-slate-900/60 backdrop-blur-xl p-8 rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.4)] border border-cosmic-500/20">
+                <div class="w-12 h-12 rounded-2xl bg-teal-500/15 border border-teal-500/30 text-teal-400 flex items-center justify-center mb-6">
+                    <i data-lucide="compass" class="w-6 h-6"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-white mb-4">¿Para qué sirve? (Función)</h2>
+                <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                    Aunque es incómoda, la vergüenza saludable cumple funciones vitales para la convivencia humana:
+                </p>
+                <div class="space-y-4">
+                    <div class="flex gap-4 p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80">
+                        <i data-lucide="scale" class="w-6 h-6 text-teal-400 shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="font-semibold text-white text-sm">Regulación Social</h4>
+                            <p class="text-xs text-slate-400 mt-1">Actúa como un freno moral que nos ayuda a respetar las normas, la privacidad y los límites de los demás.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80">
+                        <i data-lucide="heart" class="w-6 h-6 text-teal-400 shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="font-semibold text-white text-sm">Señal de Apaciguamiento</h4>
+                            <p class="text-xs text-slate-400 mt-1">El rubor y la mirada baja comunican involuntariamente al grupo: <em class="text-slate-300">"Sé que me equivoqué, no soy una amenaza, quiero seguir perteneciendo"</em>, lo que despierta empatía en otros.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80">
+                        <i data-lucide="sprout" class="w-6 h-6 text-teal-400 shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="font-semibold text-white text-sm">Humildad y Aprendizaje</h4>
+                            <p class="text-xs text-slate-400 mt-1">Nos recuerda nuestra falibilidad humana, impulsándonos a mejorar y pedir disculpas cuando es necesario.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gestión -->
+            <div class="bg-slate-900/60 backdrop-blur-xl p-8 rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.4)] border border-cosmic-500/20">
+                <div class="w-12 h-12 rounded-2xl bg-cosmic-500/15 border border-cosmic-500/30 text-cosmic-400 flex items-center justify-center mb-6">
+                    <i data-lucide="wrench" class="w-6 h-6"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-white mb-4">¿Cómo gestionarla?</h2>
+                <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                    La vergüenza crece en el secreto y el juicio, pero pierde fuerza con la empatía y la perspectiva:
+                </p>
+                <div class="space-y-4">
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-cosmic-500 text-slate-950 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 shadow-[0_0_10px_rgba(16,185,129,0.5)]">1</span>
+                        <div>
+                            <h4 class="font-semibold text-white text-sm">Separar el acto de tu identidad</h4>
+                            <p class="text-xs text-slate-400 mt-1">Cambia el <em class="text-slate-300">"Soy un desastre"</em> por <em class="text-cosmic-300">"Cometí un error hoy, y eso es humano"</em>.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-cosmic-500 text-slate-950 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 shadow-[0_0_10px_rgba(16,185,129,0.5)]">2</span>
+                        <div>
+                            <h4 class="font-semibold text-white text-sm">Nombrarla y compartirla</h4>
+                            <p class="text-xs text-slate-400 mt-1">Hablar de lo que te avergüenza con alguien de confianza rompe el aislamiento y reduce su poder.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-cosmic-500 text-slate-950 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 shadow-[0_0_10px_rgba(16,185,129,0.5)]">3</span>
+                        <div>
+                            <h4 class="font-semibold text-white text-sm">Practicar la autocompasión</h4>
+                            <p class="text-xs text-slate-400 mt-1">Trátate con la misma amabilidad con la que consolarías a un buen amigo en esa situación.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-cosmic-500 text-slate-950 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 shadow-[0_0_10px_rgba(16,185,129,0.5)]">4</span>
+                        <div>
+                            <h4 class="font-semibold text-white text-sm">Desactivar el "efecto foco"</h4>
+                            <p class="text-xs text-slate-400 mt-1">Recuerda que las personas están mucho más ocupadas en sus propias vidas que analizando tus tropiezos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 5: Frase en Primera Persona (Antes del Quiz) -->
+        <section class="relative">
+            <div class="bg-gradient-to-r from-cosmic-900 via-emerald-900 to-teal-900 rounded-3xl p-8 sm:p-12 text-white shadow-[0_0_40px_rgba(16,185,129,0.2)] border border-cosmic-400/30 relative overflow-hidden">
+                <!-- Decoración Nebulosa -->
+                <div class="absolute -right-10 -top-10 w-56 h-56 bg-cosmic-400/20 rounded-full blur-3xl"></div>
+                <div class="absolute -left-10 -bottom-10 w-56 h-56 bg-teal-400/20 rounded-full blur-3xl"></div>
+                
+                <div class="relative z-10 max-w-3xl mx-auto text-center">
+                    <i data-lucide="quote" class="w-10 h-10 text-cosmic-300 mx-auto mb-4 opacity-80"></i>
+                    <p class="font-serif italic text-2xl sm:text-3xl md:text-4xl leading-snug mb-6 text-white">
+                        "Siento que todos están mirando mis defectos; solo quiero hacerme invisible, encogerme y desaparecer de aquí antes de que descubran que no soy suficiente."
+                    </p>
+                    <span class="inline-block text-sm font-medium text-cosmic-300 uppercase tracking-widest">
+                        — La voz interna de la vergüenza
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 6: Quiz Interactivo -->
+        <section id="quiz" class="scroll-mt-24 pt-6">
+            <div class="bg-slate-900/80 backdrop-blur-xl text-white rounded-3xl p-6 sm:p-10 md:p-12 shadow-[0_0_50px_rgba(0,0,0,0.6)] border border-cosmic-500/30">
+                <div class="max-w-3xl mx-auto">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-slate-800">
+                        <div>
+                            <span class="text-cosmic-400 font-semibold text-xs uppercase tracking-wider">Misión de Evaluación</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold mt-1">Quiz sobre la Vergüenza</h2>
+                        </div>
+                        <div id="quiz-progress-badge" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-slate-950/80 text-slate-300 text-sm font-medium border border-cosmic-500/30">
+                            Pregunta <span id="current-q-num" class="text-cosmic-400 font-bold">1</span> de <span id="total-q-num">6</span>
+                        </div>
+                    </div>
+
+                    <!-- Contenedor de la pregunta -->
+                    <div id="quiz-container">
+                        <h3 id="question-text" class="text-xl font-semibold text-white mb-6 leading-snug">
+                            Cargando pregunta...
+                        </h3>
+
+                        <!-- Opciones -->
+                        <div id="options-container" class="space-y-3 mb-6">
+                            <!-- Generado dinámicamente con JS -->
+                        </div>
+
+                        <!-- Retroalimentación inmediata -->
+                        <div id="feedback-box" class="hidden p-4 rounded-2xl mb-6 text-sm leading-relaxed border">
+                        </div>
+
+                        <!-- Botón Siguiente -->
+                        <div class="flex justify-end">
+                            <button id="next-btn" disabled class="px-6 py-3 rounded-xl bg-gradient-to-r from-cosmic-500 to-emerald-600 text-slate-950 font-bold disabled:opacity-30 disabled:cursor-not-allowed hover:from-cosmic-400 hover:to-emerald-500 transition-all flex items-center gap-2 shadow-[0_0_20px_rgba(16,185,129,0.3)]">
+                                <span>Siguiente pregunta</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Pantalla de Resultados (Oculta inicialmente) -->
+                    <div id="results-container" class="hidden text-center py-6">
+                        <div id="result-icon-wrapper" class="w-20 h-20 rounded-full bg-cosmic-500/20 border border-cosmic-400/40 text-cosmic-400 flex items-center justify-center mx-auto mb-6 shadow-[0_0_25px_rgba(16,185,129,0.3)]">
+                            <i data-lucide="award" class="w-10 h-10"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-2">¡Misión Completada!</h3>
+                        <p class="text-slate-400 mb-6">Has obtenido una puntuación de:</p>
+                        
+                        <div class="inline-block bg-slate-950/80 border border-cosmic-500/30 px-8 py-4 rounded-2xl mb-6">
+                            <span id="final-score" class="text-4xl font-extrabold text-cosmic-400">0</span>
+                            <span class="text-xl text-slate-400"> / 6</span>
+                        </div>
+
+                        <p id="result-message" class="text-slate-300 max-w-lg mx-auto mb-8 leading-relaxed">
+                            Mensaje de resultado...
+                        </p>
+
+                        <button id="restart-btn" class="px-6 py-3.5 rounded-xl bg-cosmic-500 text-slate-950 font-bold hover:bg-cosmic-400 transition-all inline-flex items-center gap-2 shadow-[0_0_20px_rgba(16,185,129,0.3)]">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            Volver a intentar el Quiz
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 bg-slate-950/90 border-t border-cosmic-500/20 py-8 text-center text-sm text-slate-400">
+        <div class="max-w-5xl mx-auto px-4">
+            <p>Recurso educativo sobre Inteligencia Emocional • Explorando el universo de nuestras emociones.</p>
+        </div>
+    </footer>
+
+    <!-- Lógica JavaScript -->
+    <script>
+        // Inicializar iconos Lucide
+        lucide.createIcons();
+
+        // Banco de preguntas basado estrictamente en el contenido de la página
+        const quizData = [
+            {
+                question: "¿Cuál es la principal diferencia entre la vergüenza y la culpa?",
+                options: [
+                    "La vergüenza es una emoción primaria y la culpa es secundaria.",
+                    "La culpa juzga una acción ('hice algo malo'), mientras que la vergüenza juzga la identidad ('soy malo o defectuoso').",
+                    "La vergüenza solo ocurre en la infancia y la culpa en la adultez.",
+                    "No existe ninguna diferencia, son sinónimos exactos."
+                ],
+                correct: 1,
+                explanation: "¡Exacto! Mientras que la culpa se enfoca en una conducta específica que se puede reparar, la vergüenza ataca el valor personal de quien la siente."
+            },
+            {
+                question: "¿De qué emoción básica proviene principalmente la vergüenza?",
+                options: [
+                    "De la ira.",
+                    "Del asco.",
+                    "Del miedo (específicamente el miedo al rechazo y a perder el vínculo social).",
+                    "De la sorpresa."
+                ],
+                correct: 2,
+                explanation: "Correcto. La vergüenza nace del miedo visceral a ser rechazado, humillado o expulsado del grupo social."
+            },
+            {
+                question: "¿En qué etapa del desarrollo infantil suele aparecer la vergüenza?",
+                options: [
+                    "Desde el primer día de nacimiento.",
+                    "Alrededor de los 18 a 24 meses, cuando surge la autoconciencia.",
+                    "Únicamente durante la adolescencia.",
+                    "A partir de los 10 años de edad."
+                ],
+                correct: 1,
+                explanation: "¡Muy bien! Al ser una emoción autoconsciente, requiere que el niño se reconozca a sí mismo y entienda que otros evalúan sus actos, lo cual inicia hacia el año y medio o dos años."
+            },
+            {
+                question: "¿Cuál de las siguientes es una manifestación física típica de la vergüenza?",
+                options: [
+                    "Rubor facial (enrojecimiento de mejillas y cuello) y sensación de calor.",
+                    "Aumento brusco de la fuerza muscular y ganas de atacar.",
+                    "Sensación de frío extremo y bostezos constantes.",
+                    "Dilatación extrema de las pupilas por euforia."
+                ],
+                correct: 0,
+                explanation: "Así es. El rubor facial es una respuesta involuntaria del sistema nervioso muy característica de la vergüenza."
+            },
+            {
+                question: "¿Qué función social cumple el rubor y bajar la mirada ante el grupo?",
+                options: [
+                    "Demostrar superioridad frente a los demás.",
+                    "Actuar como señal de apaciguamiento que comunica arrepentimiento y despierta empatía.",
+                    "Intimidar a quienes están observando el error.",
+                    "No cumple ninguna función evolutiva ni social."
+                ],
+                correct: 1,
+                explanation: "Correcto. Estas señales muestran que reconocemos la norma social y no somos una amenaza, facilitando el perdón y la cohesión del grupo."
+            },
+            {
+                question: "¿Cuál es una estrategia recomendada para gestionar la vergüenza de forma saludable?",
+                options: [
+                    "Aislarse por completo y guardar el secreto para siempre.",
+                    "Repetirse a uno mismo que nunca más debe cometer errores.",
+                    "Separar el error de la identidad personal, compartirlo con alguien de confianza y practicar la autocompasión.",
+                    "Culpar inmediatamente a otras personas por lo sucedido."
+                ],
+                correct: 2,
+                explanation: "¡Excelente! La vergüenza pierde su poder cuando la sacamos a la luz con personas empáticas y recordamos que errar es humano."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        // Referencias DOM
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const feedbackBox = document.getElementById('feedback-box');
+        const nextBtn = document.getElementById('next-btn');
+        const currentQNum = document.getElementById('current-q-num');
+        const totalQNum = document.getElementById('total-q-num');
+        const quizContainer = document.getElementById('quiz-container');
+        const resultsContainer = document.getElementById('results-container');
+        const quizProgressBadge = document.getElementById('quiz-progress-badge');
+        const finalScore = document.getElementById('final-score');
+        const resultMessage = document.getElementById('result-message');
+        const restartBtn = document.getElementById('restart-btn');
+
+        totalQNum.textContent = quizData.length;
+
+        function loadQuestion() {
+            answered = false;
+            nextBtn.disabled = true;
+            feedbackBox.classList.add('hidden');
+            feedbackBox.className = 'hidden p-4 rounded-2xl mb-6 text-sm leading-relaxed border';
+
+            const data = quizData[currentQuestion];
+            currentQNum.textContent = currentQuestion + 1;
+            questionText.textContent = data.question;
+            optionsContainer.innerHTML = '';
+
+            // Actualizar texto del botón si es la última pregunta
+            if (currentQuestion === quizData.length - 1) {
+                nextBtn.querySelector('span').textContent = 'Ver resultados';
+            } else {
+                nextBtn.querySelector('span').textContent = 'Siguiente pregunta';
+            }
+
+            data.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'w-full text-left p-4 rounded-2xl bg-slate-950/70 hover:bg-slate-800/90 border border-slate-800 hover:border-cosmic-500/40 text-slate-200 transition-all flex items-center justify-between gap-4 group';
+                button.innerHTML = `
+                    <span class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700 group-hover:border-cosmic-500/50 group-hover:text-cosmic-300 text-xs font-bold flex items-center justify-center shrink-0 transition-colors">
+                            ${String.fromCharCode(65 + index)}
+                        </span>
+                        <span>${option}</span>
+                    </span>
+                    <span class="status-icon shrink-0"></span>
+                `;
+                button.addEventListener('click', () => selectOption(index, button));
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function selectOption(selectedIndex, selectedBtn) {
+            if (answered) return;
+            answered = true;
+            nextBtn.disabled = false;
+
+            const data = quizData[currentQuestion];
+            const allButtons = optionsContainer.querySelectorAll('button');
+            const isCorrect = selectedIndex === data.correct;
+
+            if (isCorrect) {
+                score++;
+            }
+
+            allButtons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-slate-800/90', 'hover:border-cosmic-500/40');
+                const iconSpan = btn.querySelector('.status-icon');
+
+                if (idx === data.correct) {
+                    btn.classList.remove('bg-slate-950/70', 'border-slate-800');
+                    btn.classList.add('bg-cosmic-950/80', 'border-cosmic-400', 'text-cosmic-100', 'shadow-[0_0_15px_rgba(16,185,129,0.2)]');
+                    iconSpan.innerHTML = '<i data-lucide="check-circle-2" class="w-5 h-5 text-cosmic-400"></i>';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.remove('bg-slate-950/70', 'border-slate-800');
+                    btn.classList.add('bg-rose-950/70', 'border-rose-500', 'text-rose-200');
+                    iconSpan.innerHTML = '<i data-lucide="x-circle" class="w-5 h-5 text-rose-400"></i>';
+                } else {
+                    btn.classList.add('opacity-40');
+                }
+            });
+
+            // Mostrar explicación
+            feedbackBox.classList.remove('hidden');
+            if (isCorrect) {
+                feedbackBox.classList.add('bg-cosmic-950/60', 'border-cosmic-500/40', 'text-cosmic-200');
+            } else {
+                feedbackBox.classList.add('bg-rose-950/50', 'border-rose-500/40', 'text-rose-200');
+            }
+            feedbackBox.innerHTML = `<strong>${isCorrect ? '¡Correcto!' : 'Respuesta incorrecta:'}</strong> ${data.explanation}`;
+
+            lucide.createIcons();
+        }
+
+        nextBtn.addEventListener('click', () => {
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        });
+
+        function showResults() {
+            quizContainer.classList.add('hidden');
+            quizProgressBadge.classList.add('hidden');
+            resultsContainer.classList.remove('hidden');
+            finalScore.textContent = score;
+
+            if (score === quizData.length) {
+                resultMessage.textContent = "¡Puntuación perfecta! Dominas por completo la anatomía, el origen y la gestión saludable de la vergüenza.";
+            } else if (score >= 4) {
+                resultMessage.textContent = "¡Gran trabajo! Tienes una comprensión muy sólida sobre cómo funciona esta emoción y cómo gestionarla.";
+            } else {
+                resultMessage.textContent = "¡Buen intento! Repasa las secciones anteriores para afianzar los conceptos clave y vuelve a intentarlo.";
+            }
+            lucide.createIcons();
+        }
+
+        restartBtn.addEventListener('click', () => {
+            currentQuestion = 0;
+            score = 0;
+            resultsContainer.classList.add('hidden');
+            quizContainer.classList.remove('hidden');
+            quizProgressBadge.classList.remove('hidden');
+            loadQuestion();
+        });
+
+        // Iniciar quiz
+        loadQuestion();
+    </script>
+</body>
+</html>
